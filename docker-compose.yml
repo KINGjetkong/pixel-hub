@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  pixel-hub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3210:3210"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - MEM0_API_KEY=${MEM0_API_KEY}
+      - MEM0_USER_ID=${MEM0_USER_ID}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - NEXT_PUBLIC_APP_URL=http://localhost:3210
+      - NEXT_PUBLIC_APP_NAME=Pixel Hub
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+volumes:
+  redis_data:
